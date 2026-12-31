@@ -10,7 +10,7 @@ var seq = builder.AddSeq("seq", port: 5342)
     .WithEndpoint(targetPort: 5341, port: 5341, scheme: "http", name: "ingestion", isProxied: false)
     .WithDataVolume();
 
-var webDataDemo = builder.AddProject<Projects.WebDataDemo>("webdatademo")
+var webDataDemo = builder.AddDotnetProject("webdatademo", "../WebDataDemo/WebDataDemo.csproj")
     .WithReference(database)
     .WithReference(seq)
     .WithEnvironment("SEQ_INGESTION_URI", "http://localhost:5341")
